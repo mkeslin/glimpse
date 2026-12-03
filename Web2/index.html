@@ -68,28 +68,165 @@
 (function () {
   var banner = "GLIMPSE // HUMAN INTERACTION ENGINE v0.2.0-beta";
   var rule = "────────────────────────────────────────────────────────────";
-  var intro = "[OK] Sarcasm module loaded\n[OK] Intellectual curiosity enabled\n[OK] Alcohol not required\n[!!] Cunning allegation received\n\nExpected deliverable: cat picture.\nActual deliverable: twelve-slide exploration of the human condition.\nParticipant satisfaction is exceptionally high.\n\nThis application is offline. No input is saved or transmitted.";
-  var closing = "Thank you for participating.\nFuture interactions are welcome but not required.\nNo compelling pretext necessary.\n\nApplication closed. Curiosity remains active.";
+  var intro = `[OK] Sarcasm module loaded
+[OK] Intellectual curiosity enabled
+[OK] Alcohol not required
+[!!] Cunning allegation received
+
+Expected deliverable: cat picture.
+Actual deliverable: twelve-slide exploration of the human condition.
+Participant satisfaction is exceptionally high.
+
+This application is offline. No input is saved or transmitted.`;
+  var closing = `Thank you for participating.
+Future interactions are welcome but not required.
+No compelling pretext necessary.
+
+Application closed. Curiosity remains active.`;
   var eggs = {
     GEORGE: "George has administrative privileges.",
     OSCAR: "Best case status acknowledged.",
-    MODICUM: "Current level of interest: greater than a modicum."
+    MODICUM: "Current level of interest: greater than this."
   };
+  // Edit the words directly. A blank line here is a blank line on screen.
   var modules = [
-    ["George Appreciation Module", "George looks like a delightful little psychopath.\n\nOf all the things you could have said about him, I appreciate that you shared what reciprocated love feels like to you. I'm glad you have him.\n\nAdditional photographic submissions are encouraged."],
-    ["Paternal Happiness Observations", "Your observation about your dad was simultaneously lovely and sad. I like that hearing him laugh brought you some happiness.\n\nThese are precisely the sorts of seemingly insignificant things I enjoy learning about people."],
-    ["Hostile Vegetation", "I had never considered the possibility that trees could be visually aggressive.\n\nThank you for permanently compromising my relationship with deciduous vegetation."],
-    ["Mathematical Grievance Review", "As someone with a minor in mathematics, I wholeheartedly support your grievance.\n\nSomeone operating at one thousand percent capacity should have been able to find room in the budget for a raise.\n\nI appreciate that your primary grievance was mathematical rather than financial."],
-    ["Existential Inquiry", "I enjoyed your analysis of my female comedian question, particularly the revelation that my underlying assumption was, in fact, correct.\n\nAs for mindfulness versus dissociation, I wonder if the distinction is less about what you're paying attention to and more about how you're experiencing it. Feeling closer to the world strikes me as connection rather than disconnection.\n\nAttention is finite. Being present somewhere necessarily means being less present elsewhere. Perhaps the question is whether we're directing our attention toward something we want to experience or away from something we want to avoid. Both can be true simultaneously.\n\nI'm curious what makes you question those moments of closeness.\n\nFont successfully processed. Aging hardware remains operational."],
-    ["Compliment Processing", "I'm delighted to learn that you write poetry. That's a piece of Melody lore I didn't previously have access to. I'm curious about what sort of poem I inspire, should you ever feel like sharing it.\n\nThank you for the compliment. I particularly appreciate the emotionally intelligent part, although I certainly don't object to the attractive part.\n\nI find your combination of intelligence, absurdity, introspection and irreverence incredibly appealing. I enjoy that I rarely know where a conversation with you will end up."],
-    ["Trust & Security", "Cunning: allegation acknowledged.\nTrustworthiness: pending independent review.\n\nI'm fairly deliberate about things, and I can understand how that might make my motivations difficult to read sometimes.\n\nI don't expect you to trust me simply because I tell you that you can. I'd rather let you arrive at your own conclusions over time."],
-    ["Wholesome Content", "I really like seeing this side of you. I thought it was particularly sweet that you expressed your affection for your niece and nephew by talking about all the possibilities ahead of them.\n\nI suspect you're an excellent source of questionable advice and unconventional birthday presents."],
-    ["Intimacy & Human Connection", "I appreciate you sharing all of that with me. Your observations about needing shared experiences before developing desire are interesting. Recognizing attractiveness and wanting physical intimacy are very different things.\n\nWhether or not demisexual is a useful label for you, that seems like a worthwhile thing to understand about yourself.\n\nI'm sorry that physical affection disappeared from your relationship with Venu, particularly without really understanding why."],
-    ["Boundary Acknowledgment", "Understood. My interest in these conversations isn't contingent on anything physical happening between us.\n\nI enjoy talking about connection, intimacy and desire, and I'm glad you felt comfortable sharing your experiences with me.\n\nAlso: bold editorial decision regarding slide sequencing. No corrective action required."],
-    ["Developer's Closing Remarks", "I thoroughly enjoyed the glimpse. The mixture of mundane observations, philosophical questions, personal disclosures and completely unnecessary commentary was delightful.\n\nMore importantly, I enjoyed that you wanted to share these things with me.\n\nI hope you enjoyed putting it together as much as I enjoyed receiving it."],
-    ["Monopoly Psychological Assessment", "I formally object to participating in a psychological assessment without disclosure of methodology or scoring criteria.\n\nNevertheless, I submit my answer: [INSERT MONOPOLY PIECE].\n\nWhat piece do you choose? I suspect you've already developed a disproportionately flattering psychological profile for yourself."],
-    ["Unsolicited Glimpse Into Matt", "I've been trying to get better at expressing what I want rather than assuming other people know, or waiting for them to express it first.\n\nI still find it much easier to make a joke than to tell someone that I enjoy their company. Apparently my solution is to write software about it."],
-    ["Submit Feedback", "Please rate your experience:\n  1. Surprisingly tolerable\n  2. Unnecessarily elaborate\n  3. A thousand percent\n  4. Laugh react\n\nFeedback is entirely local. Nothing is transmitted or saved."]
+    {
+      title: `George Appreciation Module`,
+      body: `George looks like a delightful creature.
+
+Of all the things you could have said about him, I appreciate that you shared the part about reciprocated love. I'm glad you have him.
+
+Additional photographic (and artistic) submissions are encouraged.`
+    },
+    {
+      title: `Paternal Happiness Observations`,
+      body: `Your observation about your dad was simultaneously lovely and sad. The movie Inside Out taught me that these feelings can be experienced simultaneously. In case you didn't know, this is a Pixar movie. Pixar is owned by Disney.`
+    },
+    {
+      title: `Hostile Vegetation`,
+      body: `I had never considered the possibility that trees could be visually aggressive. Maybe you have epilepsy?`
+    },
+    {
+      title: `Mathematical Grievance Review`,
+      body: `As someone with a minor in mathematics, I wholeheartedly support your grievance.
+
+Apparently she wasn't operating at one thousand percent capacity. Otherwise, she should have been able to find room in the budget for a raise.
+
+I appreciate that your primary grievance was mathematical rather than financial. (Also, I'm sorry you didn't get a raise.)`
+    },
+    {
+      title: `Existential Inquiry`,
+      body: `I can see how my inquiry about your favorite female comedian could be interpretted that way. However, it was not intended as a presumption that your favorite comedian was male. It was that I wanted to expand my own knowledge of female comedians, in particular, since most of my experience with stand-up is with male comedians, for whatever reason (probably mysogyny). I was looking for a recommendation from someone I considered an expert.
+
+As for mindfulness versus dissociation, I wonder if the distinction is less about what you're paying attention to and more about how you're experiencing it. Feeling closer to the world strikes me as connection rather than disconnection.
+
+Attention is finite. Being present somewhere necessarily means being less present elsewhere. Perhaps the question is whether we're directing our attention toward something we want to experience or away from something we want to avoid. Both can be true simultaneously.
+
+I'm curious what makes you question those moments of closeness.`
+    },
+    {
+      title: `Compliment Processing`,
+      body: `I'm delighted to learn that you write poetry. This sounds like something Annie does as well. It helped her process a lot of her relationship with her mom. And sometimes with things about our relationship.
+
+She also sends them to me sometimes. Since I don't understand poetry, I usually just say, "I enjoyed reading that. Thanks for sharing it with me." And she usually says, "It's okay that you don't understand it. It was more for me than for you."
+
+Growth Challenge: Have you ever sent the poem to the person it's about? If so, how did that feel?
+
+Thank you for the compliments.
+
+Now a truly unsolicited compliment: I find your combination of intelligence, absurdity, introspection and irreverence appealing. I enjoy that I rarely know where a conversation with you will end up.`
+    },
+    {
+      title: `Trust`,
+      body: `Cunning: allegation acknowledged.
+Trustworthiness: pending independent review.
+
+I'm fairly deliberate about things, and I can understand how that might make my motivations difficult to read sometimes.
+
+I have spent a lot of time thinking about trust (due to the aforementioned secret that was shared). Without going into a long tangent, I can say: 1) trust is hard; and 2) for me, trust has more to do with myself than other people.`
+    },
+    {
+      title: `Wholesome Content`,
+      body: `This is one of my favorite slides. I thought it was particularly sweet that you expressed your affection for your niece and nephew by talking about all the possibilities ahead of them.
+
+I imagine that you are an awesome aunt. I hope you are a great source of quirky advice and unconventional birthday presents.`
+    },
+    {
+      title: `Intimacy & Human Connection`,
+      body: `This slide also has a lot going on. I'll comment in an unorganized, stream-of-consciousness manner.
+      
+It sounds like connection, intimacy, and sex are things you've been thinking about and trying to better understand. I think that's awesome. I've spent a considerable amount of time pondering similar things, as well, post-affair.
+
+It seems like it is very important to you to make the boundaries of our friendship explicitly clear. Your message is received. I think these topics are important and fascinating, and I'd like for us to be able to discuss them without either of us having to worry about our comments being interpreted as something unintended. The second half of this is that if either of us want something different, we have to explicitly identify and ask for it.
+
+I think one of the challenges in this area is that there's a societal script that assumes connection, intimacy, and sex are necessarily intertwined. A lot of the work I've been doing, both with and without Annie, has involved untangling these things. Deep emotional connection doesn't have to involve sex or even physical touch. And sex doesn't necessarily have to involve deep emotional connection.
+
+Interestingly, though, I've discovered that, for me (and my penis), the more connected I feel to someone, the better and more naturally the physical experiences tend to occur. That sounds somewhat similar to what you're describing. In fact, my favorite polyamorous experience with another couple didn't happen until we had been friends with them for almost a year.
+
+Regarding BAG, it actually wasn't just a one-time thing. She was super nice, and I genuinely enjoyed spending time with her outside of bed. She wasn't conventionally my "type," which turned out to be something I actually appreciated more than I would have anticipated. I remember more about those experiences than I do about the sex.
+
+*********************************
+
+As for Ang's advice, I generally wouldn't recommend using a vibrator at dinner or drinks. Or maybe I would...?
+
+*********************************
+
+But that part of your presentation did remind me of something.
+
+In law school, I dated a girl named Gul for three years. (Did you ever meet her? I don't think you did.)
+
+She had endometriosis, which made sex painful for her, and she wasn't sure if she'd ever experienced an orgasm. I'm not sure if I took that personally or if some part of me viewed it as a challenge to overcome. Neither is particularly flattering in retrospect.
+
+It affected our relationship quite a bit. I think I inadvertently created an environment in which an orgasm was the pinnacle of a sexual experience, and anything short of that was some degree of failure. Something that was supposed to be enjoyable became something that had a success criterion.
+
+In trying to make the experience better for her, I suspect I actually made it considerably more difficult for her to enjoy it.
+
+Looking back, I think some of those dynamics contributed to the end of our relationship. If I could go back, there are a lot of things I'd do differently.
+
+I came across her Facebook page a few months ago. She's married and has kids, and she looks happy. Which makes me happy.
+
+*********************************
+
+One of the biggest things I've realized over the last year is how much I have historically relied on frameworks, rules, and structure to make myself feel safe. Those things have their moments, but they can be surprisingly limiting when it comes to relating to other people.
+
+I think I've spent a lot of my life approaching human connection with some implicit idea of what a successful outcome looks like. Whether that's an orgasm, a particular type of relationship, or even just a conversation going a particular way.
+
+I'm increasingly interested in what happens when I stop trying to get somewhere with someone and simply enjoy being wherever we happen to be.
+
+It's been a rather interesting adjustment for someone who spends his professional life defining requirements and measuring outcomes.
+
+*********************************
+
+Finally, I need to be careful what I say to you...you apparently remember a lot of it.`
+    },
+    {
+      title: `Developer's Closing Remarks`,
+      body: `I thoroughly enjoyed the glimpse. The mixture of mundane observations, philosophical questions, personal disclosures and completely unnecessary commentary was delightful.
+
+More importantly, I enjoyed that you wanted to share these things with me.
+
+I hope you enjoyed putting it together as much as I enjoyed receiving it.`
+    },
+    {
+      title: `Monopoly Psychological Assessment`,
+      body: `I formally object to participating in a psychological assessment without disclosure of methodology or scoring criteria.
+
+Nevertheless, I submit my answer: wheelbarrow. 
+
+However, while researching the available options, I discovered that the modern version has different pieces. For the new edition, I would choose the T-Rex. 
+
+What piece do you choose? I suspect you've already developed a disproportionately flattering psychological profile for yourself.`
+    },
+    {
+      title: `Submit Feedback`,
+      body: `Please rate your experience:
+  1. Surprisingly tolerable
+  2. Unnecessarily elaborate
+  3. A thousand percent
+  4. Laugh react
+
+Feedback is entirely local. Nothing is transmitted or saved.`
+    }
   ];
 
   var screen = document.getElementById("screen");
@@ -200,7 +337,7 @@
         mark = "✓";
         seen++;
       }
-      body += " " + mark + " " + pad(i + 1) + ". " + modules[i][0] + "\n";
+      body += " " + mark + " " + pad(i + 1) + ". " + modules[i].title + "\n";
     }
     body += "\n 00. Exit\n\nProgress: " + seen + "/" + modules.length + "\n\n";
     paint("Select a module", body);
@@ -232,9 +369,9 @@
 
   function showModule(index) {
     visited[index] = true;
-    var title = "MODULE " + pad(index + 1) + ": " + modules[index][0];
-    var body = modules[index][1];
-    if (modules[index][0] === "Submit Feedback") {
+    var title = "MODULE " + pad(index + 1) + ": " + modules[index].title;
+    var body = modules[index].body;
+    if (modules[index].title === "Submit Feedback") {
       paint(title, body + "\n");
       ask(function (rating) {
         // Keep the typed line on screen, then discard the rating.

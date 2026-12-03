@@ -27,6 +27,8 @@
   /* Sixty columns, clipped when the window is narrower. */
   .rule { display: block; width: 60ch; max-width: 100%; white-space: nowrap; overflow: hidden; }
   #line { display: flex; align-items: baseline; }
+  /* One blank line between the screen text and the prompt. */
+  #line.spaced { margin-top: 1.25em; }
   #label { white-space: pre; }
   #cmd {
     flex: 1 1 auto;
@@ -44,6 +46,14 @@
     line-height: inherit;
     caret-color: #cccccc;
   }
+  /* The loading periods sit on the continue sentence. Keep the field focusable without a second line. */
+  body.loading #line {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
   ::selection { background: #264f78; color: #cccccc; }
   noscript p { margin: 0; }
 </style>
@@ -51,7 +61,7 @@
 <body>
 <div id="term">
   <div id="screen" aria-live="polite"></div>
-  <div id="line"><span id="label"></span><input id="cmd" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Command line"></div>
+  <div id="line"><span id="label"></span><input id="cmd" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Command line" autofocus></div>
 </div>
 <noscript><p>JavaScript is required to run this console. No input is saved or transmitted.</p></noscript>
 <script>
@@ -88,6 +98,35 @@
   var cmd = document.getElementById("cmd");
   var onLine = function () {};
   var visited = {};
+  var dotTimer = null;
+
+  function stopDots() {
+    if (dotTimer) {
+      clearInterval(dotTimer);
+      dotTimer = null;
+    }
+  }
+
+  function startDots() {
+    stopDots();
+    var dots = document.getElementById("dots");
+    if (!dots) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      dots.textContent = "...";
+      return;
+    }
+    var count = 0;
+    function tick() {
+      count = (count % 3) + 1;
+      dots.textContent = new Array(count + 1).join(".");
+    }
+    tick();
+    dotTimer = setInterval(tick, 400);
+  }
+
+  function focusInput() {
+    cmd.focus();
+  }
 
   function pad(n) {
     return (n < 10 ? "0" : "") + n;
@@ -125,17 +164,31 @@
     screen.lastChild.textContent += text;
   }
 
-  function ask(handler) {
-    label.textContent = "SELECTION: ";
+  function ask(handler, promptText) {
+    stopDots();
+    document.body.classList.remove("loading");
+    var text = promptText === undefined ? "> " : promptText;
+    var isPrompt = text === "> ";
+    line.classList.toggle("spaced", isPrompt);
+    if (isPrompt && screen.lastChild) {
+      screen.lastChild.textContent = screen.lastChild.textContent.replace(/\n+$/, "");
+    }
+    label.textContent = text;
     cmd.value = "";
     onLine = handler;
-    cmd.focus();
+    focusInput();
     line.scrollIntoView({ block: "nearest" });
   }
 
   function showIntro() {
-    paint("Developed for Melody Rowell", intro + "\n\nPress Enter to continue.\n");
-    ask(function () { showMenu(); });
+    paint("Developed for Melody Rowell", intro + "\n\nPress Enter to continue");
+    var dots = document.createElement("span");
+    dots.id = "dots";
+    screen.lastChild.appendChild(dots);
+    ask(function () { showMenu(); }, "");
+    document.body.classList.add("loading");
+    startDots();
+    focusInput();
   }
 
   function showMenu() {
@@ -185,7 +238,7 @@
       paint(title, body + "\n");
       ask(function (rating) {
         // Keep the typed line on screen, then discard the rating.
-        append("SELECTION: " + rating + "\nFeedback acknowledged. No records retained.\n\n[N] Next   [M] Menu   [Q] Exit\n");
+        append("> " + rating + "\nFeedback acknowledged. No records retained.\n\n[N] Next   [M] Menu   [Q] Exit\n");
         ask(function (action) { onAction(index, action); });
       });
       return;
@@ -223,8 +276,20 @@
     onLine(value);
   });
 
+  // Enter continues the loading screen even if the browser has not focused the field yet.
+  document.addEventListener("keydown", function (event) {
+    if (!document.body.classList.contains("loading") || event.key !== "Enter" || event.isComposing) return;
+    if (event.target === cmd) return;
+    event.preventDefault();
+    onLine("");
+  });
+
   document.getElementById("term").addEventListener("click", function () {
-    cmd.focus();
+    focusInput();
+  });
+
+  window.addEventListener("focus", function () {
+    if (document.body.classList.contains("loading")) focusInput();
   });
 
   showIntro();

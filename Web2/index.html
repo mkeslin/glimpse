@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>GLIMPSE</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #0c0c0c;
+    color: #cccccc;
+  }
+  body {
+    font-family: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "Liberation Mono", Menlo, Monaco, "Courier New", monospace;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  #term {
+    min-height: 100%;
+    padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 28px max(14px, env(safe-area-inset-left));
+  }
+  #screen, #line { white-space: pre-wrap; overflow-wrap: break-word; }
+  .cyan { color: #61d6d6; }
+  /* Sixty columns, clipped when the window is narrower. */
+  .rule { display: block; width: 60ch; max-width: 100%; white-space: nowrap; overflow: hidden; }
+  #line { display: flex; align-items: baseline; }
+  #label { white-space: pre; }
+  #cmd {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 1ch;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    caret-color: #cccccc;
+  }
+  ::selection { background: #264f78; color: #cccccc; }
+  noscript p { margin: 0; }
+</style>
+</head>
+<body>
+<div id="term">
+  <div id="screen" aria-live="polite"></div>
+  <div id="line"><span id="label"></span><input id="cmd" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Command line"></div>
+</div>
+<noscript><p>JavaScript is required to run this console. No input is saved or transmitted.</p></noscript>
+<script>
+(function () {
+  var banner = "GLIMPSE // HUMAN INTERACTION ENGINE v0.2.0-beta";
+  var rule = "────────────────────────────────────────────────────────────";
+  var intro = "[OK] Sarcasm module loaded\n[OK] Intellectual curiosity enabled\n[OK] Alcohol not required\n[!!] Cunning allegation received\n\nExpected deliverable: cat picture.\nActual deliverable: twelve-slide exploration of the human condition.\nParticipant satisfaction is exceptionally high.\n\nThis application is offline. No input is saved or transmitted.";
+  var closing = "Thank you for participating.\nFuture interactions are welcome but not required.\nNo compelling pretext necessary.\n\nApplication closed. Curiosity remains active.";
+  var eggs = {
+    GEORGE: "George has administrative privileges.",
+    OSCAR: "Best case status acknowledged.",
+    MODICUM: "Current level of interest: greater than a modicum."
+  };
+  var modules = [
+    ["George Appreciation Module", "George looks like a delightful little psychopath.\n\nOf all the things you could have said about him, I appreciate that you shared what reciprocated love feels like to you. I'm glad you have him.\n\nAdditional photographic submissions are encouraged."],
+    ["Paternal Happiness Observations", "Your observation about your dad was simultaneously lovely and sad. I like that hearing him laugh brought you some happiness.\n\nThese are precisely the sorts of seemingly insignificant things I enjoy learning about people."],
+    ["Hostile Vegetation", "I had never considered the possibility that trees could be visually aggressive.\n\nThank you for permanently compromising my relationship with deciduous vegetation."],
+    ["Mathematical Grievance Review", "As someone with a minor in mathematics, I wholeheartedly support your grievance.\n\nSomeone operating at one thousand percent capacity should have been able to find room in the budget for a raise.\n\nI appreciate that your primary grievance was mathematical rather than financial."],
+    ["Existential Inquiry", "I enjoyed your analysis of my female comedian question, particularly the revelation that my underlying assumption was, in fact, correct.\n\nAs for mindfulness versus dissociation, I wonder if the distinction is less about what you're paying attention to and more about how you're experiencing it. Feeling closer to the world strikes me as connection rather than disconnection.\n\nAttention is finite. Being present somewhere necessarily means being less present elsewhere. Perhaps the question is whether we're directing our attention toward something we want to experience or away from something we want to avoid. Both can be true simultaneously.\n\nI'm curious what makes you question those moments of closeness.\n\nFont successfully processed. Aging hardware remains operational."],
+    ["Compliment Processing", "I'm delighted to learn that you write poetry. That's a piece of Melody lore I didn't previously have access to. I'm curious about what sort of poem I inspire, should you ever feel like sharing it.\n\nThank you for the compliment. I particularly appreciate the emotionally intelligent part, although I certainly don't object to the attractive part.\n\nI find your combination of intelligence, absurdity, introspection and irreverence incredibly appealing. I enjoy that I rarely know where a conversation with you will end up."],
+    ["Trust & Security", "Cunning: allegation acknowledged.\nTrustworthiness: pending independent review.\n\nI'm fairly deliberate about things, and I can understand how that might make my motivations difficult to read sometimes.\n\nI don't expect you to trust me simply because I tell you that you can. I'd rather let you arrive at your own conclusions over time."],
+    ["Wholesome Content", "I really like seeing this side of you. I thought it was particularly sweet that you expressed your affection for your niece and nephew by talking about all the possibilities ahead of them.\n\nI suspect you're an excellent source of questionable advice and unconventional birthday presents."],
+    ["Intimacy & Human Connection", "I appreciate you sharing all of that with me. Your observations about needing shared experiences before developing desire are interesting. Recognizing attractiveness and wanting physical intimacy are very different things.\n\nWhether or not demisexual is a useful label for you, that seems like a worthwhile thing to understand about yourself.\n\nI'm sorry that physical affection disappeared from your relationship with Venu, particularly without really understanding why."],
+    ["Boundary Acknowledgment", "Understood. My interest in these conversations isn't contingent on anything physical happening between us.\n\nI enjoy talking about connection, intimacy and desire, and I'm glad you felt comfortable sharing your experiences with me.\n\nAlso: bold editorial decision regarding slide sequencing. No corrective action required."],
+    ["Developer's Closing Remarks", "I thoroughly enjoyed the glimpse. The mixture of mundane observations, philosophical questions, personal disclosures and completely unnecessary commentary was delightful.\n\nMore importantly, I enjoyed that you wanted to share these things with me.\n\nI hope you enjoyed putting it together as much as I enjoyed receiving it."],
+    ["Monopoly Psychological Assessment", "I formally object to participating in a psychological assessment without disclosure of methodology or scoring criteria.\n\nNevertheless, I submit my answer: [INSERT MONOPOLY PIECE].\n\nWhat piece do you choose? I suspect you've already developed a disproportionately flattering psychological profile for yourself."],
+    ["Unsolicited Glimpse Into Matt", "I've been trying to get better at expressing what I want rather than assuming other people know, or waiting for them to express it first.\n\nI still find it much easier to make a joke than to tell someone that I enjoy their company. Apparently my solution is to write software about it."],
+    ["Submit Feedback", "Please rate your experience:\n  1. Surprisingly tolerable\n  2. Unnecessarily elaborate\n  3. A thousand percent\n  4. Laugh react\n\nFeedback is entirely local. Nothing is transmitted or saved."]
+  ];
+
+  var screen = document.getElementById("screen");
+  var line = document.getElementById("line");
+  var label = document.getElementById("label");
+  var cmd = document.getElementById("cmd");
+  var onLine = function () {};
+  var visited = {};
+
+  function pad(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function parseInt32(s) {
+    if (s.charAt(0) === "+") s = s.slice(1);
+    if (!/^-?\d+$/.test(s)) return null;
+    var n = Number(s);
+    if (!Number.isInteger(n) || n < -2147483648 || n > 2147483647) return null;
+    return n;
+  }
+
+  function paint(title, body) {
+    screen.textContent = "";
+    var head = document.createElement("div");
+    head.className = "cyan";
+    head.textContent = banner;
+    var ruleLine = document.createElement("div");
+    ruleLine.className = "cyan rule";
+    ruleLine.textContent = rule;
+    var titleLine = document.createElement("div");
+    titleLine.className = "cyan";
+    titleLine.textContent = title;
+    var rest = document.createElement("div");
+    rest.textContent = "\n" + body;
+    screen.appendChild(head);
+    screen.appendChild(ruleLine);
+    screen.appendChild(titleLine);
+    screen.appendChild(rest);
+    window.scrollTo(0, 0);
+  }
+
+  function append(text) {
+    screen.lastChild.textContent += text;
+  }
+
+  function ask(handler) {
+    label.textContent = "SELECTION: ";
+    cmd.value = "";
+    onLine = handler;
+    cmd.focus();
+    line.scrollIntoView({ block: "nearest" });
+  }
+
+  function showIntro() {
+    paint("Developed for Melody Rowell", intro + "\n\nPress Enter to continue.\n");
+    ask(function () { showMenu(); });
+  }
+
+  function showMenu() {
+    var seen = 0;
+    var body = "";
+    for (var i = 0; i < modules.length; i++) {
+      var mark = " ";
+      if (visited[i]) {
+        mark = "✓";
+        seen++;
+      }
+      body += " " + mark + " " + pad(i + 1) + ". " + modules[i][0] + "\n";
+    }
+    body += "\n 00. Exit\n\nProgress: " + seen + "/" + modules.length + "\n\n";
+    paint("Select a module", body);
+    ask(onSelect);
+  }
+
+  function onSelect(raw) {
+    var input = raw.trim().toUpperCase();
+    if (input === "0" || input === "00" || input === "EXIT") {
+      showEnd();
+      return;
+    }
+    if (eggs[input]) {
+      showPause("Undocumented feature", eggs[input], showMenu);
+      return;
+    }
+    var number = parseInt32(input);
+    if (number === null || number < 1 || number > modules.length) {
+      showMenu();
+      return;
+    }
+    showModule(number - 1);
+  }
+
+  function showPause(title, message, next) {
+    paint(title, message + "\n\nPress Enter to continue.\n");
+    ask(function () { next(); });
+  }
+
+  function showModule(index) {
+    visited[index] = true;
+    var title = "MODULE " + pad(index + 1) + ": " + modules[index][0];
+    var body = modules[index][1];
+    if (modules[index][0] === "Submit Feedback") {
+      paint(title, body + "\n");
+      ask(function (rating) {
+        // Keep the typed line on screen, then discard the rating.
+        append("SELECTION: " + rating + "\nFeedback acknowledged. No records retained.\n\n[N] Next   [M] Menu   [Q] Exit\n");
+        ask(function (action) { onAction(index, action); });
+      });
+      return;
+    }
+    paint(title, body + "\n\n[N] Next   [M] Menu   [Q] Exit\n");
+    ask(function (action) { onAction(index, action); });
+  }
+
+  function onAction(index, raw) {
+    var action = raw.trim().toUpperCase();
+    if (action === "Q") {
+      showEnd();
+      return;
+    }
+    if (action === "N" && index + 1 < modules.length) {
+      showModule(index + 1);
+      return;
+    }
+    showMenu();
+  }
+
+  function showEnd() {
+    paint("End of Glimpse", closing + "\n\nPress Enter to run again.\n");
+    ask(function () {
+      visited = {};
+      showIntro();
+    });
+  }
+
+  cmd.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter" || event.isComposing) return;
+    event.preventDefault();
+    var value = cmd.value;
+    cmd.value = "";
+    onLine(value);
+  });
+
+  document.getElementById("term").addEventListener("click", function () {
+    cmd.focus();
+  });
+
+  showIntro();
+})();
+</script>
+</body>
+</html>

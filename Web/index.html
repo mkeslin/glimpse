@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glimpse</title>
+<script>
+document.documentElement.classList.add("js");
+if (!location.hash || location.hash.toLowerCase() === "#intro") {
+  document.documentElement.classList.add("booting");
+}
+</script>
+<style>
+  html {
+    box-sizing: border-box;
+    background: #fff;
+    color: #444;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  body {
+    margin: 2.5rem auto;
+    max-width: 46rem;
+    padding: 0 1.25rem;
+    line-height: 1.6;
+    font-size: 18px;
+    color: #444;
+    background: #fff;
+    overflow-wrap: break-word;
+  }
+  h1 { line-height: 1.2; }
+  .boot-line { margin: 0; }
+  .boot-gap { margin-top: 1em; }
+  .js.booting #intro .boot-line { display: none; }
+  .js.booting #intro .boot-line.shown { display: block; }
+  .js.booting #boot-continue { display: none; }
+  nav[aria-label="Module"] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .nav-prev, .nav-next { flex: 1 1 0; }
+  .nav-prev { text-align: left; }
+  .nav-next { text-align: right; }
+  .nav-mid { white-space: nowrap; }
+  .nav-mid a + a { margin-left: 1.25rem; }
+  .js main > section:not(.active) { display: none; }
+  .egg { display: none; }
+  .js .egg.active { display: block; }
+  @media (max-width: 46rem) {
+    body { margin: 1.25rem auto; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <p>GLIMPSE // HUMAN INTERACTION ENGINE v0.2.0-beta</p>
+  <hr>
+</header>
+<main>
+  <noscript>
+    <p>Everything is on this page. Nothing is transmitted.</p>
+  </noscript>
+
+  <section id="intro" class="active">
+    <h1>Developed for Melody Rowell</h1>
+    <p class="boot-line">[OK] Sarcasm module loaded</p>
+    <p class="boot-line">[OK] Intellectual curiosity enabled</p>
+    <p class="boot-line">[OK] Alcohol not required</p>
+    <p class="boot-line">[!!] Cunning allegation received</p>
+    <p class="boot-line boot-gap">[OK] 72 megabyte runtime discarded</p>
+    <p class="boot-line boot-gap">Expected deliverable: cat picture.</p>
+    <p class="boot-line">Actual deliverable: twelve-slide exploration of the human condition.</p>
+    <p class="boot-line">Participant satisfaction is exceptionally high.</p>
+    <p class="boot-line boot-gap">This page is offline. No input is saved or transmitted.</p>
+    <p id="boot-continue"><a href="#index">Press Enter to continue.</a></p>
+  </section>
+
+  <section id="index">
+    <h1>Select a module</h1>
+    <ol id="module-index">
+      <li data-module="1"><a href="#m1">George Appreciation Module</a><span class="mark"></span></li>
+      <li data-module="2"><a href="#m2">Paternal Happiness Observations</a><span class="mark"></span></li>
+      <li data-module="3"><a href="#m3">Hostile Vegetation</a><span class="mark"></span></li>
+      <li data-module="4"><a href="#m4">Mathematical Grievance Review</a><span class="mark"></span></li>
+      <li data-module="5"><a href="#m5">Existential Inquiry</a><span class="mark"></span></li>
+      <li data-module="6"><a href="#m6">Compliment Processing</a><span class="mark"></span></li>
+      <li data-module="7"><a href="#m7">Trust &amp; Security</a><span class="mark"></span></li>
+      <li data-module="8"><a href="#m8">Wholesome Content</a><span class="mark"></span></li>
+      <li data-module="9"><a href="#m9">Intimacy &amp; Human Connection</a><span class="mark"></span></li>
+      <li data-module="10"><a href="#m10">Boundary Acknowledgment</a><span class="mark"></span></li>
+      <li data-module="11"><a href="#m11">Developer's Closing Remarks</a><span class="mark"></span></li>
+      <li data-module="12"><a href="#m12">Monopoly Psychological Assessment</a><span class="mark"></span></li>
+      <li data-module="13"><a href="#m13">Unsolicited Glimpse Into Matt</a><span class="mark"></span></li>
+      <li data-module="14"><a href="#m14">Submit Feedback</a><span class="mark"></span></li>
+    </ol>
+    <p><a href="#end">00. Exit</a></p>
+    <p>Progress: <span id="progress-count">0</span>/14</p>
+  </section>
+
+  <section id="m1">
+    <p>Module 01</p>
+    <h1>George Appreciation Module</h1>
+    <p>George looks like a delightful little psychopath.</p>
+    <p>Of all the things you could have said about him, I appreciate that you shared what reciprocated love feels like to you. I'm glad you have him.</p>
+    <p>Additional photographic submissions are encouraged.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m2">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m2">
+    <p>Module 02</p>
+    <h1>Paternal Happiness Observations</h1>
+    <p>Your observation about your dad was simultaneously lovely and sad. I like that hearing him laugh brought you some happiness.</p>
+    <p>These are precisely the sorts of seemingly insignificant things I enjoy learning about people.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m1">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m3">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m3">
+    <p>Module 03</p>
+    <h1>Hostile Vegetation</h1>
+    <p>I had never considered the possibility that trees could be visually aggressive.</p>
+    <p>Thank you for permanently compromising my relationship with deciduous vegetation.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m2">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m4">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m4">
+    <p>Module 04</p>
+    <h1>Mathematical Grievance Review</h1>
+    <p>As someone with a minor in mathematics, I wholeheartedly support your grievance.</p>
+    <p>Someone operating at one thousand percent capacity should have been able to find room in the budget for a raise.</p>
+    <p>I appreciate that your primary grievance was mathematical rather than financial.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m3">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m5">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m5">
+    <p>Module 05</p>
+    <h1>Existential Inquiry</h1>
+    <p>I enjoyed your analysis of my female comedian question, particularly the revelation that my underlying assumption was, in fact, correct.</p>
+    <p>As for mindfulness versus dissociation, I wonder if the distinction is less about what you're paying attention to and more about how you're experiencing it. Feeling closer to the world strikes me as connection rather than disconnection.</p>
+    <p>Attention is finite. Being present somewhere necessarily means being less present elsewhere. Perhaps the question is whether we're directing our attention toward something we want to experience or away from something we want to avoid. Both can be true simultaneously.</p>
+    <p>I'm curious what makes you question those moments of closeness.</p>
+    <p>Font successfully processed. Aging hardware remains operational.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m4">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m6">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m6">
+    <p>Module 06</p>
+    <h1>Compliment Processing</h1>
+    <p>I'm delighted to learn that you write poetry. That's a piece of Melody lore I didn't previously have access to. I'm curious about what sort of poem I inspire, should you ever feel like sharing it.</p>
+    <p>Thank you for the compliment. I particularly appreciate the emotionally intelligent part, although I certainly don't object to the attractive part.</p>
+    <p>I find your combination of intelligence, absurdity, introspection and irreverence incredibly appealing. I enjoy that I rarely know where a conversation with you will end up.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m5">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m7">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m7">
+    <p>Module 07</p>
+    <h1>Trust &amp; Security</h1>
+    <p>Cunning: allegation acknowledged.<br>
+    Trustworthiness: pending independent review.</p>
+    <p>I'm fairly deliberate about things, and I can understand how that might make my motivations difficult to read sometimes.</p>
+    <p>I don't expect you to trust me simply because I tell you that you can. I'd rather let you arrive at your own conclusions over time.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m6">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m8">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m8">
+    <p>Module 08</p>
+    <h1>Wholesome Content</h1>
+    <p>I really like seeing this side of you. I thought it was particularly sweet that you expressed your affection for your niece and nephew by talking about all the possibilities ahead of them.</p>
+    <p>I suspect you're an excellent source of questionable advice and unconventional birthday presents.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m7">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m9">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m9">
+    <p>Module 09</p>
+    <h1>Intimacy &amp; Human Connection</h1>
+    <p>I appreciate you sharing all of that with me. Your observations about needing shared experiences before developing desire are interesting. Recognizing attractiveness and wanting physical intimacy are very different things.</p>
+    <p>Whether or not demisexual is a useful label for you, that seems like a worthwhile thing to understand about yourself.</p>
+    <p>I'm sorry that physical affection disappeared from your relationship with Venu, particularly without really understanding why.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m8">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m10">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m10">
+    <p>Module 10</p>
+    <h1>Boundary Acknowledgment</h1>
+    <p>Understood. My interest in these conversations isn't contingent on anything physical happening between us.</p>
+    <p>I enjoy talking about connection, intimacy and desire, and I'm glad you felt comfortable sharing your experiences with me.</p>
+    <p>Also: bold editorial decision regarding slide sequencing. No corrective action required.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m9">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m11">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m11">
+    <p>Module 11</p>
+    <h1>Developer's Closing Remarks</h1>
+    <p>I thoroughly enjoyed the glimpse. The mixture of mundane observations, philosophical questions, personal disclosures and completely unnecessary commentary was delightful.</p>
+    <p>More importantly, I enjoyed that you wanted to share these things with me.</p>
+    <p>I hope you enjoyed putting it together as much as I enjoyed receiving it.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m10">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m12">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m12">
+    <p>Module 12</p>
+    <h1>Monopoly Psychological Assessment</h1>
+    <p>I formally object to participating in a psychological assessment without disclosure of methodology or scoring criteria.</p>
+    <p>Nevertheless, I submit my answer: [INSERT MONOPOLY PIECE].</p>
+    <p>What piece do you choose? I suspect you've already developed a disproportionately flattering psychological profile for yourself.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m11">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m13">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m13">
+    <p>Module 13</p>
+    <h1>Unsolicited Glimpse Into Matt</h1>
+    <p>I've been trying to get better at expressing what I want rather than assuming other people know, or waiting for them to express it first.</p>
+    <p>I still find it much easier to make a joke than to tell someone that I enjoy their company. Apparently my solution is to write software about it.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m12">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"><a href="#m14">Next</a></span>
+    </nav>
+  </section>
+
+  <section id="m14">
+    <p>Module 14</p>
+    <h1>Submit Feedback</h1>
+    <p>Please rate your experience:</p>
+    <ol>
+      <li>Surprisingly tolerable</li>
+      <li>Unnecessarily elaborate</li>
+      <li>A thousand percent</li>
+      <li>Laugh react</li>
+    </ol>
+    <p>Feedback is entirely local. Nothing is transmitted or saved.</p>
+    <hr>
+    <nav aria-label="Module">
+      <span class="nav-prev"><a href="#m13">Previous</a></span>
+      <span class="nav-mid"><a href="#index">Index</a> <a href="#end">Exit</a></span>
+      <span class="nav-next"></span>
+    </nav>
+  </section>
+
+  <section id="end">
+    <h1>End of Glimpse</h1>
+    <p>Thank you for participating.</p>
+    <p>Future interactions are welcome but not required.</p>
+    <p>No compelling pretext necessary.</p>
+    <p>Application closed. Curiosity remains active.</p>
+    <p><a href="#index">Return to the index</a></p>
+  </section>
+
+  <section id="egg-george" class="egg">
+    <h1>Undocumented feature</h1>
+    <p>George has administrative privileges.</p>
+    <p><a href="#index">Press Enter to continue.</a></p>
+  </section>
+
+  <section id="egg-oscar" class="egg">
+    <h1>Undocumented feature</h1>
+    <p>Best case status acknowledged.</p>
+    <p><a href="#index">Press Enter to continue.</a></p>
+  </section>
+
+  <section id="egg-modicum" class="egg">
+    <h1>Undocumented feature</h1>
+    <p>Current level of interest: greater than a modicum.</p>
+    <p><a href="#index">Press Enter to continue.</a></p>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+
+  // Visit progress lives in this page session only. It is not stored or sent.
+  var visited = new Set();
+  var moduleCount = 14;
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main > section"));
+  var byId = {};
+  sections.forEach(function (section) { byId[section.id] = section; });
+
+  var progress = document.getElementById("progress-count");
+  var bootPlayed = false;
+  var bootTimer = null;
+  var eggs = {
+    george: "egg-george",
+    oscar: "egg-oscar",
+    modicum: "egg-modicum"
+  };
+
+  function normalize(hash) {
+    var id = (hash || "").replace(/^#/, "");
+    if (!id) return "intro";
+    var moduleNumber = /^m0*(\d+)$/i.exec(id);
+    if (moduleNumber) {
+      var n = parseInt(moduleNumber[1], 10);
+      if (n >= 1 && n <= moduleCount) return "m" + n;
+    }
+    id = id.toLowerCase();
+    return eggs[id] || id;
+  }
+
+  function currentId() {
+    return normalize(location.hash);
+  }
+
+  function show(id) {
+    var section = byId[id];
+    if (!section) {
+      if (location.hash !== "#intro") location.replace("#intro");
+      return;
+    }
+    sections.forEach(function (item) {
+      item.classList.toggle("active", item === section);
+    });
+    var moduleMatch = /^m(\d+)$/.exec(id);
+    if (moduleMatch) visited.add(Number(moduleMatch[1]));
+    if (id === "intro") playBoot();
+    else if (!bootPlayed) resetBoot();
+    if (id === "index") {
+      progress.textContent = String(visited.size);
+      Array.prototype.forEach.call(document.querySelectorAll("#module-index li"), function (item) {
+        var n = Number(item.getAttribute("data-module"));
+        item.querySelector(".mark").textContent = visited.has(n) ? " ✓" : "";
+      });
+    }
+    var heading = section.querySelector("h1");
+    document.title = heading.textContent + " — Glimpse";
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  function go(id) {
+    var nextHash = "#" + id;
+    if (location.hash === nextHash) show(id);
+    else location.hash = id;
+  }
+
+  function finishBoot() {
+    clearTimeout(bootTimer);
+    Array.prototype.forEach.call(document.querySelectorAll("#intro .boot-line"), function (line) {
+      line.classList.add("shown");
+    });
+    document.documentElement.classList.remove("booting");
+    bootPlayed = true;
+  }
+
+  function resetBoot() {
+    clearTimeout(bootTimer);
+    Array.prototype.forEach.call(document.querySelectorAll("#intro .boot-line"), function (line) {
+      line.classList.remove("shown");
+    });
+  }
+
+  // The startup log is the loading screen. It prints once, then waits.
+  function playBoot() {
+    if (bootPlayed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finishBoot();
+      return;
+    }
+    document.documentElement.classList.add("booting");
+    var lines = document.querySelectorAll("#intro .boot-line");
+    var i = 0;
+    function step() {
+      if (currentId() !== "intro") return;
+      if (i < lines.length) {
+        lines[i].classList.add("shown");
+        i += 1;
+        bootTimer = setTimeout(step, 420);
+      } else {
+        finishBoot();
+      }
+    }
+    step();
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    var tag = event.target && event.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON" || tag === "A") return;
+    var id = currentId();
+    if (id === "intro" && event.key === "Enter") {
+      if (!bootPlayed) finishBoot();
+      else go("index");
+      event.preventDefault();
+      return;
+    }
+    if (id.indexOf("egg-") === 0 && event.key === "Enter") {
+      go("index");
+      event.preventDefault();
+      return;
+    }
+    var moduleMatch = /^m(\d+)$/.exec(id);
+    if (!moduleMatch) return;
+    var n = Number(moduleMatch[1]);
+    var key = event.key.toLowerCase();
+    if (key === "n" && n < moduleCount) go("m" + (n + 1));
+    else if (key === "p" && n > 1) go("m" + (n - 1));
+    else if (key === "m") go("index");
+    else if (key === "q") go("end");
+    else return;
+    event.preventDefault();
+  });
+
+  window.addEventListener("hashchange", function () { show(currentId()); });
+  show(currentId());
+})();
+</script>
+</body>
+</html>
